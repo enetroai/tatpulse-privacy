@@ -56,7 +56,7 @@
 <main>
 
 <h1>Privacy Policy</h1>
-<p class="meta"><strong>TATPulse Leads for Android and iOS</strong> &middot; Last updated: 6 November 2026</p>
+<p class="meta"><strong>TATPulse Leads for Android and iOS</strong> &middot; Last updated: 21 December 2026</p>
 <p class="meta">Enetro's app policies: <a href="index.html">TATPulse Forwarder</a> &middot; <strong>TATPulse Leads</strong> (this page)</p>
 
 <h2>Who we are</h2>
@@ -79,7 +79,8 @@
   </thead>
   <tbody>
     <tr><td>Lead responses (claim, decline, call outcome)</td><td>Core function: routing the lead and updating the dealership's lead timeline</td><td>When the representative acts on a lead</td></tr>
-    <tr><td>Call log entry of the representative's call to a claimed lead's customer (time, duration, whether it connected): <strong>optional</strong>, only if the Call Log permission is granted. <strong>Android only</strong>; iOS offers no call log access</td><td>Show first/last-contacted history on the lead and record the sales call in the dealership's lead timeline</td><td>After the representative calls a customer of a lead they claimed</td></tr>
+    <tr><td>Call history entries: the number, the call type (outgoing, incoming, missed or rejected), the start time and the length. <strong>Optional</strong>, only if the Call Log permission is granted. <strong>Android only</strong>; iOS offers no call log access</td><td>Record the calls with the dealership's leads on those leads, and show first and last contact</td><td>While the permission is granted and the device is paired: soon after a call, and about once an hour</td></tr>
+    <tr><td>Calls on a WhatsApp number the representative links: the other number, the direction, whether the call was answered, the start time and the length. <strong>Optional</strong>, only where the dealership has set up WhatsApp call capture and the representative links a number</td><td>Record the calls with the dealership's leads on those leads</td><td>While the number is linked</td></tr>
     <tr><td>On-shift status and presence heartbeat (last-seen time)</td><td>Dispatch leads only to reachable, on-shift devices</td><td>Periodically while paired and on shift</td></tr>
     <tr><td>Push token (Firebase Cloud Messaging; on iOS also the token of each Lock Screen countdown, a Live Activity)</td><td>Deliver lead alerts and wake-up signals</td><td>At app startup and when the token rotates</td></tr>
     <tr><td>Device identifier (pairing UUID)</td><td>Identify the device to its dealership workspace</td><td>At pairing</td></tr>
@@ -109,7 +110,7 @@
 <h3>Not collected</h3>
 <ul>
   <li>Call recordings: the app never records calls or call audio</li>
-  <li>Calls unrelated to claimed leads: the app reads only the log entry of the outgoing call to the claimed lead's customer number; it never uploads or scans the rest of the call history</li>
+  <li>Contact names from the call history: of each call the app reads only the number, the type, the start time and the length</li>
   <li>Phone contacts</li>
   <li>SMS messages</li>
   <li>Location, other than the single reading a representative asks for with Use my location on a field form</li>
@@ -120,13 +121,24 @@
 </ul>
 
 <h2>Call log access (optional)</h2>
-<p>The Call Log permission is <strong>optional</strong> and is requested on its own clearly-marked card inside the app. Declining it does not restrict the app: lead alerts, claiming, and dialing all work without it. When granted, the app reads <strong>only</strong> the log entry of the call the representative just placed to the customer of a lead they claimed: the call's time, duration, and whether it connected: to (a) show first/last-contacted history on that lead and (b) record the sales call in the dealership's lead timeline. The permission can be withdrawn at any time in Android system settings, and the app continues to work.</p>
+<p>The Call Log permission is <strong>optional</strong> and is requested on its own clearly-marked card inside the Android app. Declining it does not restrict the app: lead alerts, claiming, and dialing all work without it.</p>
+<p>When it is granted, the app reads the phone's call history of the last 48 hours: outgoing, incoming, missed and rejected calls. If the phone could not reach TATPulse for longer than that, the app reads from the last time it did. Of each call it reads the number, the type, the start time and the length, and sends them over an encrypted connection to the dealership's TATPulse workspace. It does this soon after a call and about once an hour while the device is paired.</p>
+<p>TATPulse compares each number with the dealership's leads:</p>
+<ul>
+  <li><strong>A call with a lead's number</strong> is recorded on that lead, so the representative and the dealership can see when the customer was contacted.</li>
+  <li><strong>A call with any other number</strong> is discarded: it is not recorded on any lead, and the full number is not stored. So that support can tell whether a call was sent at all, TATPulse may keep the last four digits of up to 20 such numbers from a reading, with the device's diagnostics, for about 48 hours.</li>
+</ul>
+<p>The app keeps its own copy of these entries on the phone for up to 30 days, so that calls made while the phone was offline are not lost. The permission can be withdrawn at any time in Android system settings, and the app continues to work.</p>
+
+<h2>WhatsApp call capture (optional)</h2>
+<p>Where the dealership has set it up, a representative can link a WhatsApp number in Workspace settings, on Android and on iOS. Linking makes the dealership's WhatsApp gateway, which Enetro operates, a linked device of that number. TATPulse reads the number's calls from the gateway and records the ones with the dealership's leads on those leads.</p>
+<p>As a linked device, the gateway can also see the chats on that number. The TATPulse Leads app does not read or show them. Link a work number, not a personal one. The number can be unlinked at any time in WhatsApp, under Linked devices.</p>
 
 <h2>How we use the data</h2>
 <ul>
   <li><strong>Delivering lead alerts</strong> to the paired device and routing each lead to the representative who claims it.</li>
   <li><strong>Updating the dealership's lead timeline</strong> with claims, calls, and outcomes so the dealership can follow up on its own sales leads.</li>
-  <li><strong>Showing contact history</strong> (first/last called) on a lead to the representative handling it.</li>
+  <li><strong>Recording calls with leads and showing contact history</strong> (first/last called) on the lead, to the representative handling it and to the dealership.</li>
   <li><strong>Presence and availability</strong>: dispatching leads only to devices that are on shift and reachable.</li>
   <li><strong>Creating leads the representative files</strong> with a field form, with the photos, files and location the form asks for.</li>
   <li><strong>Diagnosing problems</strong> through alert-delivery diagnostics and, on Android, anonymised crash reports.</li>
@@ -150,6 +162,8 @@
     <tr><td>Lead activity and call reports (server-side)</td><td>Retained as part of the dealership's own lead records, under the dealership's control</td></tr>
     <tr><td>Leads filed with a field form, with their photos and files</td><td>Retained as part of the dealership's own lead records; a lead's photos and files are deleted with the lead</td></tr>
     <tr><td>Photos and files uploaded for a form that was never filed</td><td>Deleted about a day after upload, by an hourly clean-up</td></tr>
+    <tr><td>Last four digits of called numbers that match no lead (server-side)</td><td>About 48 hours</td></tr>
+    <tr><td>The app's own copy of call history entries, on the phone</td><td>Up to 30 days</td></tr>
     <tr><td>Alert delivery diagnostics</td><td>90 days</td></tr>
     <tr><td>Crash reports</td><td>90 days (Firebase default)</td></tr>
     <tr><td>Device pairing and metadata</td><td>Until the device is unpaired</td></tr>
@@ -174,7 +188,7 @@
     <tr><th>Permission</th><th>Why</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>READ_CALL_LOG</code> <em>(optional)</em></td><td>Show first/last-contacted history and record the connected sales call for leads the representative claimed: see "Call log access" above</td></tr>
+    <tr><td><code>READ_CALL_LOG</code> <em>(optional)</em></td><td>Record the representative's calls with the dealership's leads on those leads, and show first and last contact: see "Call log access" above</td></tr>
     <tr><td><code>READ_PHONE_STATE</code></td><td>Detect an active call so a full-screen lead alert does not interrupt it, and confirm a lead call started</td></tr>
     <tr><td><code>CALL_PHONE</code></td><td>Dial the lead's customer number directly when the representative taps Call</td></tr>
     <tr><td><code>POST_NOTIFICATIONS</code>, <code>POST_PROMOTED_NOTIFICATIONS</code></td><td>Show lead alerts and service status</td></tr>
@@ -216,7 +230,7 @@
   <li>Right to correction, completion, updating, and erasure of your personal data.</li>
   <li>Right to nominate another individual to exercise these rights on your behalf in case of incapacity or death.</li>
   <li>Right to grievance redressal through the contact below.</li>
-  <li>Right to withdraw consent at any time. In this app, withdrawal is effected by revoking the optional Call Log permission (Android) or the camera or location permission in the system settings, unpairing the device, or uninstalling the app (see "Removing the app" below).</li>
+  <li>Right to withdraw consent at any time. In this app, withdrawal is effected by revoking the optional Call Log permission (Android) or the camera or location permission in the system settings, unlinking a linked WhatsApp number, unpairing the device, or uninstalling the app (see "Removing the app" below).</li>
 </ul>
 <p>Because the device is paired by your dealership, the dealership is the Data Fiduciary for the lead, call and field-form data collected on that device, and Enetro Private Limited acts as a Data Processor on its behalf. The first point of contact for any rights request is your dealership's TATPulse administrator. A customer whose details a representative filed with a field form can make the same request through the dealership.</p>
 
